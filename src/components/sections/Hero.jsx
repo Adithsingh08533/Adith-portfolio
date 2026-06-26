@@ -1,17 +1,9 @@
 import { motion } from 'framer-motion'
-import { ChevronDown, Download, Mail } from 'lucide-react'
-import { useTypingEffect } from '@/hooks/useTypingEffect'
+import { ChevronDown, Download, Mail, Github, Linkedin } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import munnar from '@/assets/munnar.jpg'
 
 const Hero = () => {
-  const typedText = useTypingEffect(
-    ['Frontend Developer', 'Full Stack Enthusiast', 'Problem Solver'],
-    100,
-    50,
-    2000
-  )
-
   const scrollToAbout = () => {
     document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -23,138 +15,133 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-secondary-50 dark:from-gray-900 dark:to-gray-800 relative overflow-hidden"
+      className="min-h-screen flex items-center justify-center bg-background-light dark:bg-background-dark relative overflow-hidden"
     >
-      {/* Background Animation */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 dark:bg-primary-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
-        <div
-          className="absolute top-40 right-10 w-72 h-72 bg-secondary-200 dark:bg-secondary-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"
-          style={{ animationDelay: '2s' }}
+      {/* Premium Background Elements */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/20 dark:bg-primary-600/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-pulse-glow"></div>
+        <div 
+          className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-secondary-500/20 dark:bg-secondary-600/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-pulse-glow"
+          style={{ animationDelay: '1s' }}
         ></div>
-        <div
-          className="absolute -bottom-8 left-20 w-72 h-72 bg-accent-200 dark:bg-accent-900/30 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"
-          style={{ animationDelay: '4s' }}
-        ></div>
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTI4LCAxMjgsIDEyOCwgMC4xKSIvPjwvc3ZnPg==')] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center justify-center text-center mt-16">
+        {/* Profile Image (Optional, but kept premium) */}
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="mb-8 w-32 h-32 md:w-40 md:h-40 rounded-full border border-white/20 dark:border-white/10 overflow-hidden shadow-2xl relative"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Profile Image */}
-          <motion.div
-            className="mx-auto mt-20 mb-8 w-48 h-48 rounded-full border-4 border-primary-500 overflow-hidden shadow-lg transform transition-transform duration-300 hover:scale-110"
-            initial={{ scale: 0 }}
-            animate={{ scale: 1.05 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <img
-              src={munnar} // your image import
-              alt="Profile"
-              className="w-full h-full object-cover"
-            />
-          </motion.div>
+          <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/20 to-transparent mix-blend-overlay z-10"></div>
+          <img
+            src={munnar}
+            alt="Adith Singh"
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
 
-          {/* Name */}
-          <motion.h1
-            className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            Adith Singh
-          </motion.h1>
+        {/* Name */}
+        <motion.h1
+          className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-2 font-display"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Adith Singh
+        </motion.h1>
 
-          {/* Subtitle */}
-          <motion.p
-            className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Final Year B.Tech CSE
-          </motion.p>
+        {/* Headline */}
+        <motion.div
+          className="text-xl md:text-3xl font-bold mb-6 text-gradient font-display"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Software Engineer | AI/ML Developer | Full Stack Developer
+        </motion.div>
 
-          {/* Typing Animation */}
-          <motion.div
-            className="text-2xl md:text-3xl font-semibold mb-8 h-12"
-            style={{
-              background: 'linear-gradient(to right, #4f46e5, #ec4899)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-            }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <span className="inline-block border-r-2 border-current pr-1">
-              {typedText}
-            </span>
-          </motion.div>
+        {/* Subtitle */}
+        <motion.p
+          className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed font-medium"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Building intelligent AI systems and scalable full-stack applications using Python, React, Node.js, Computer Vision, and Machine Learning.
+        </motion.p>
 
-          {/* Description */}
-          <motion.p
-            className="text-lg text-gray-600 dark:text-gray-300 mb-12 max-w-3xl mx-auto"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.0 }}
-          >
-            Passionate about creating innovative web solutions and exploring
-            cutting-edge technologies. I love turning complex problems into
-            simple, beautiful designs.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.2 }}
-          >
-            <Button
-              onClick={scrollToContact}
-              className="flex items-center gap-2"
-              size="lg"
-            >
-              <Mail size={20} />
-              Get In Touch
-            </Button>
+        {/* CTA Buttons & Socials */}
+        <motion.div
+          className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="flex gap-4">
             <Button
               onClick={() => {
-                const resumeUrl =
-                  import.meta.env.VITE_RESUME_PDF_URL || '/resume.pdf'
+                const resumeUrl = import.meta.env.VITE_RESUME_PDF_URL || '/resume.pdf'
                 window.open(resumeUrl, '_blank')
               }}
-              variant="outline"
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transition-shadow"
               size="lg"
             >
               <Download size={20} />
-              Download Resume
+              Resume
             </Button>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.4 }}
-        >
-          <motion.button
-            onClick={scrollToAbout}
-            className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          >
-            <ChevronDown size={32} />
-          </motion.button>
+            <Button
+              onClick={scrollToContact}
+              variant="outline"
+              className="flex items-center gap-2 border-gray-300 dark:border-gray-700 bg-white/50 dark:bg-black/50 backdrop-blur-sm"
+              size="lg"
+            >
+              <Mail size={20} />
+              Contact
+            </Button>
+          </div>
+          
+          <div className="flex items-center gap-4 sm:ml-4 border-t sm:border-t-0 sm:border-l border-gray-200 dark:border-gray-800 pt-4 sm:pt-0 sm:pl-6">
+            <a 
+              href="https://github.com" 
+              target="_blank" 
+              rel="noreferrer"
+              className="p-3 bg-white dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-1 transition-all shadow-sm border border-gray-200 dark:border-gray-700"
+            >
+              <Github size={22} />
+            </a>
+            <a 
+              href="https://linkedin.com" 
+              target="_blank" 
+              rel="noreferrer"
+              className="p-3 bg-white dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-1 transition-all shadow-sm border border-gray-200 dark:border-gray-700"
+            >
+              <Linkedin size={22} />
+            </a>
+          </div>
         </motion.div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-10 left-1/2 transform -translate-x-1/2 cursor-pointer z-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1 }}
+        onClick={scrollToAbout}
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center text-gray-400 hover:text-primary-500 transition-colors"
+        >
+          <span className="text-xs uppercase tracking-widest font-semibold mb-2">Scroll</span>
+          <ChevronDown size={24} />
+        </motion.div>
+      </motion.div>
     </section>
   )
 }

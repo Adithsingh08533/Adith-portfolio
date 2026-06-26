@@ -1,109 +1,52 @@
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Heart, ArrowUp } from 'lucide-react'
+import { Github, Linkedin, Twitter, ArrowUp } from 'lucide-react'
 
 const Footer = () => {
-  const socialLinks = [
-    {
-      name: 'GitHub',
-      url: 'https://github.com/Adithsingh08533',
-      icon: Github,
-    },
-    {
-      name: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/adith-singh-c08533',
-      icon: Linkedin,
-    },
-  ]
+  const currentYear = new Date().getFullYear()
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
-    <footer className="bg-gray-900 dark:bg-black text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Brand */}
-          <div>
-            <h3 className="text-xl font-bold mb-4 bg-gradient-to-r from-primary-400 to-secondary-400 bg-clip-text text-transparent">
+    <footer className="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-900 py-12 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+
+          <div className="text-center md:text-left">
+            <h3 className="text-2xl font-bold bg-gradient-to-r from-primary-500 to-secondary-500 bg-clip-text text-transparent font-display mb-2">
               Adith Singh
             </h3>
-            <p className="text-gray-400 mb-4">
-              Final Year B.Tech CSE student passionate about creating innovative 
-              web solutions and exploring new technologies.
+            <p className="text-gray-500 dark:text-gray-400 text-sm">
+              Building intelligent systems and scalable applications.
             </p>
-            <div className="flex space-x-4">
-              {socialLinks.map((link) => (
-                <motion.a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-primary-400 transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <link.icon size={24} />
-                  <span className="sr-only">{link.name}</span>
-                </motion.a>
-              ))}
-            </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
-            <nav className="space-y-2">
-              {['About', 'Projects', 'Skills', 'Resume', 'Contact'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => {
-                    const element = document.querySelector(`#${item.toLowerCase()}`)
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  }}
-                  className="block text-gray-400 hover:text-primary-400 transition-colors"
-                >
-                  {item}
-                </button>
-              ))}
-            </nav>
+          <div className="flex gap-4">
+            <a href="https://github.com/Adithsingh08533" target="_blank" rel="noreferrer" className="p-2 text-gray-500 hover:text-primary-500 transition-colors">
+              <Github size={20} />
+            </a>
+            <a href="https://www.linkedin.com/in/adithsingh08533" target="_blank" rel="noreferrer" className="p-2 text-gray-500 hover:text-primary-500 transition-colors">
+              <Linkedin size={20} />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="p-2 text-gray-500 hover:text-primary-500 transition-colors">
+              <Twitter size={20} />
+            </a>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Get In Touch</h4>
-            <p className="text-gray-400 mb-2">
-              Ready to work together? Let&apos;s create something amazing!
-            </p>
-            <motion.button
-              onClick={() => {
-                const element = document.querySelector('#contact')
-                if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' })
-                }
-              }}
-              className="text-primary-400 hover:text-primary-300 font-medium transition-colors"
-              whileHover={{ x: 5 }}
-            >
-              Contact Me →
-            </motion.button>
-          </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm mb-4 sm:mb-0 flex items-center">
-            Made with <Heart className="mx-1 text-red-500" size={16} /> by Adith Singh
+        <div className="mt-8 pt-8 border-t border-gray-100 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
+            &copy; {currentYear} Adith Singh. All rights reserved.
           </p>
-          <motion.button
+
+          <button
             onClick={scrollToTop}
-            className="flex items-center text-gray-400 hover:text-primary-400 transition-colors"
-            whileHover={{ y: -2 }}
+            className="flex items-center gap-2 text-sm text-gray-500 hover:text-primary-500 transition-colors"
           >
-            <ArrowUp size={16} className="mr-1" />
-            Back to Top
-          </motion.button>
+            Back to top <ArrowUp size={16} />
+          </button>
         </div>
       </div>
     </footer>
