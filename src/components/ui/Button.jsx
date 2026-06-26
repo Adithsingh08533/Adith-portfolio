@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { motion } from 'framer-motion'
 
 const Button = ({ 
@@ -10,13 +11,13 @@ const Button = ({
   type = 'button',
   ...props 
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
+  const baseClasses = 'inline-flex items-center justify-center font-medium rounded-xl transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background-light dark:focus-visible:ring-offset-background-dark disabled:opacity-50 disabled:cursor-not-allowed'
   
   const variants = {
-    primary: 'bg-primary-600 hover:bg-primary-700 text-white focus:ring-primary-500',
-    secondary: 'bg-secondary-600 hover:bg-secondary-700 text-white focus:ring-secondary-500',
-    outline: 'border border-gray-300 dark:border-gray-700 bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 focus:ring-primary-500',
-    ghost: 'bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300 focus:ring-primary-500',
+    primary: 'bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 text-white shadow-md shadow-primary-500/20 hover:shadow-lg hover:shadow-primary-500/30 border border-primary-500/20',
+    secondary: 'bg-gradient-to-r from-secondary-600 to-secondary-500 hover:from-secondary-500 hover:to-secondary-400 text-white shadow-md shadow-secondary-500/20 hover:shadow-lg hover:shadow-secondary-500/30 border border-secondary-500/20',
+    outline: 'border border-slate-200 dark:border-gray-800 bg-white dark:bg-[#111] hover:bg-slate-50 dark:hover:bg-gray-900 text-gray-700 dark:text-gray-300 shadow-sm hover:shadow-md',
+    ghost: 'bg-transparent hover:bg-slate-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-300',
   }
   
   const sizes = {
@@ -40,4 +41,4 @@ const Button = ({
   )
 }
 
-export default Button
+export default memo(Button)

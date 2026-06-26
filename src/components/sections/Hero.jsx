@@ -31,7 +31,7 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center justify-center text-center mt-16">
         {/* Profile Image (Optional, but kept premium) */}
         <motion.div
-          className="mb-8 w-32 h-32 md:w-40 md:h-40 rounded-full border border-white/20 dark:border-white/10 overflow-hidden shadow-2xl relative"
+          className="mb-10 w-36 h-36 md:w-48 md:h-48 rounded-full border-4 border-white dark:border-[#111] overflow-hidden shadow-premium dark:shadow-2xl relative"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
@@ -66,7 +66,7 @@ const Hero = () => {
 
         {/* Subtitle */}
         <motion.p
-          className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-10 leading-relaxed font-medium"
+          className="text-lg md:text-xl text-slate-600 dark:text-gray-400 max-w-2xl mx-auto mb-12 leading-relaxed font-medium"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
@@ -87,7 +87,7 @@ const Hero = () => {
                 const resumeUrl = import.meta.env.VITE_RESUME_PDF_URL || '/resume.pdf'
                 window.open(resumeUrl, '_blank')
               }}
-              className="flex items-center gap-2 shadow-lg shadow-primary-500/30 hover:shadow-primary-500/50 transition-shadow"
+              className="flex items-center gap-2"
               size="lg"
             >
               <Download size={20} />
@@ -96,7 +96,7 @@ const Hero = () => {
             <Button
               onClick={scrollToContact}
               variant="outline"
-              className="flex items-center gap-2 border-gray-300 dark:border-gray-700 bg-white/50 dark:bg-black/50 backdrop-blur-sm"
+              className="flex items-center gap-2"
               size="lg"
             >
               <Mail size={20} />
@@ -104,20 +104,22 @@ const Hero = () => {
             </Button>
           </div>
           
-          <div className="flex items-center gap-4 sm:ml-4 border-t sm:border-t-0 sm:border-l border-gray-200 dark:border-gray-800 pt-4 sm:pt-0 sm:pl-6">
+          <div className="flex items-center gap-4 sm:ml-4 border-t sm:border-t-0 sm:border-l border-slate-200 dark:border-gray-800 pt-4 sm:pt-0 sm:pl-6">
             <a 
-              href="https://github.com" 
+              href="https://github.com/Adithsingh08533" 
               target="_blank" 
-              rel="noreferrer"
-              className="p-3 bg-white dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-1 transition-all shadow-sm border border-gray-200 dark:border-gray-700"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              className="p-3 bg-white dark:bg-[#111] rounded-full text-slate-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md border border-slate-200 dark:border-gray-800"
             >
               <Github size={22} />
             </a>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/adithsingh08533" 
               target="_blank" 
-              rel="noreferrer"
-              className="p-3 bg-white dark:bg-gray-800 rounded-full text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-1 transition-all shadow-sm border border-gray-200 dark:border-gray-700"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="p-3 bg-white dark:bg-[#111] rounded-full text-slate-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md border border-slate-200 dark:border-gray-800"
             >
               <Linkedin size={22} />
             </a>

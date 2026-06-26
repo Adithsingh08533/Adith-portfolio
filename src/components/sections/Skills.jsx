@@ -42,27 +42,27 @@ const skillCategories = [
   }
 ]
 
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1
+    }
+  }
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5 }
+  }
+}
+
 const Skills = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 }
-    }
-  }
 
   return (
     <section id="skills" className="py-24 bg-background-light dark:bg-background-dark relative">
@@ -105,7 +105,7 @@ const Skills = () => {
               <motion.div
                 key={index}
                 variants={itemVariants}
-                className="bg-white dark:bg-[#111] p-6 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-200/20 dark:shadow-none hover:-translate-y-2 hover:border-primary-500/30 transition-all duration-300 group"
+                className="bg-white dark:bg-[#111] p-6 rounded-2xl border border-slate-200/80 dark:border-gray-800 shadow-premium dark:shadow-none hover:-translate-y-2 hover:shadow-premium-hover hover:border-primary-500/30 transition-all duration-300 group"
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="p-3 rounded-lg bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 group-hover:bg-primary-500 group-hover:text-white transition-colors duration-300">
@@ -117,7 +117,7 @@ const Skills = () => {
                   {category.skills.map((skill, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1.5 bg-gray-50 dark:bg-gray-800/50 text-gray-700 dark:text-gray-300 text-sm font-medium rounded-lg border border-gray-100 dark:border-gray-700/50 group-hover:border-primary-500/20 transition-colors"
+                      className="px-3 py-1.5 bg-slate-50 dark:bg-gray-800/50 text-slate-700 dark:text-gray-300 text-sm font-medium rounded-lg border border-slate-200 dark:border-gray-700/50 group-hover:border-primary-500/30 group-hover:bg-primary-50/50 dark:group-hover:bg-primary-900/10 transition-colors cursor-default"
                     >
                       {skill}
                     </span>

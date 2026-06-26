@@ -1,27 +1,38 @@
+import { Suspense, lazy } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Hero from '@/components/sections/Hero'
 import About from '@/components/sections/About'
-import Projects from '@/components/sections/Projects'
-import Skills from '@/components/sections/Skills'
-import Experience from '@/components/sections/Experience'
-import Achievements from '@/components/sections/Achievements'
-import Certifications from '@/components/sections/Certifications'
-import Contact from '@/components/sections/Contact'
 import BackToTop from '@/components/BackToTop'
-import NotFound from '@/pages/NotFound'
+import { Loader2 } from 'lucide-react'
+
+const Skills = lazy(() => import('@/components/sections/Skills'))
+const Experience = lazy(() => import('@/components/sections/Experience'))
+const Projects = lazy(() => import('@/components/sections/Projects'))
+const Achievements = lazy(() => import('@/components/sections/Achievements'))
+const Certifications = lazy(() => import('@/components/sections/Certifications'))
+const Contact = lazy(() => import('@/components/sections/Contact'))
+const NotFound = lazy(() => import('@/pages/NotFound'))
+
+const PageLoader = () => (
+  <div className="flex items-center justify-center min-h-[400px] w-full">
+    <Loader2 className="animate-spin text-primary-500" size={40} />
+  </div>
+)
 
 const HomePage = () => (
   <>
     <Hero />
     <About />
-    <Skills />
-    <Experience />
-    <Projects />
-    <Achievements />
-    <Certifications />
-    <Contact />
+    <Suspense fallback={<PageLoader />}>
+      <Skills />
+      <Experience />
+      <Projects />
+      <Achievements />
+      <Certifications />
+      <Contact />
+    </Suspense>
   </>
 )
 
@@ -43,7 +54,11 @@ function App() {
               </>
             }
           />
-          <Route path="*" element={<NotFound />} />
+          <Route path="*" element={
+            <Suspense fallback={<PageLoader />}>
+              <NotFound />
+            </Suspense>
+          } />
         </Routes>
       </div>
     </Router>

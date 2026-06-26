@@ -137,11 +137,12 @@ const Projects = () => {
                   transition={{ duration: 0.7, delay: index * 0.15 }}
                 >
                   {/* Image Container */}
-                  <div className="w-full lg:w-1/2 group relative rounded-2xl overflow-hidden shadow-2xl shadow-gray-200/50 dark:shadow-none bg-[#111]">
+                  <div className="w-full lg:w-1/2 group relative rounded-2xl overflow-hidden shadow-premium dark:shadow-none bg-[#111]">
                     <div className="absolute inset-0 bg-primary-500/10 group-hover:bg-transparent transition-colors duration-500 z-10"></div>
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} screenshot`}
+                      loading="lazy"
                       className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     />
                   </div>
@@ -155,7 +156,7 @@ const Projects = () => {
                       <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
                         {project.title}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed bg-white dark:bg-[#111] p-6 rounded-xl border border-gray-100 dark:border-gray-800 shadow-sm relative z-20 -ml-0 lg:-ml-12 lg:mr-0 xl:w-[110%]">
+                      <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed bg-white dark:bg-[#111] p-6 rounded-xl border border-slate-200/80 dark:border-gray-800 shadow-premium dark:shadow-sm relative z-20 -ml-0 lg:-ml-12 lg:mr-0 xl:w-[110%]">
                         {project.description}
                       </p>
                     </div>
@@ -163,7 +164,7 @@ const Projects = () => {
                     {/* Tech Stack */}
                     <div className="flex flex-wrap gap-2 pt-2">
                       {project.tags.map(tag => (
-                        <span key={tag} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-semibold rounded-md border border-gray-200 dark:border-gray-700">
+                        <span key={tag} className="px-3 py-1 bg-slate-50 dark:bg-gray-800 text-slate-700 dark:text-gray-300 text-sm font-semibold rounded-lg border border-slate-200 dark:border-gray-700 hover:-translate-y-0.5 hover:shadow-sm transition-all cursor-default">
                           {tag}
                         </span>
                       ))}
@@ -194,6 +195,7 @@ const Projects = () => {
                       {project.github && (
                         <Button
                           onClick={() => window.open(project.github, '_blank')}
+                          aria-label={`View ${project.title} source code on GitHub`}
                           className="flex items-center gap-2"
                         >
                           <Github size={18} />
@@ -204,6 +206,7 @@ const Projects = () => {
                         <Button
                           variant="outline"
                           onClick={() => window.open(project.live, '_blank')}
+                          aria-label={`View ${project.title} live demo`}
                           className="flex items-center gap-2"
                         >
                           <ExternalLink size={18} />

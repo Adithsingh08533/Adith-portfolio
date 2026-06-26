@@ -9,9 +9,26 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false)
   const { theme, toggleTheme } = useTheme()
 
+  const [activeSection, setActiveSection] = useState('')
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50)
+      
+      // Simple scroll spy
+      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'achievements', 'certifications', 'contact']
+      const scrollPosition = window.scrollY + 100
+      
+      for (const section of sections) {
+        const element = document.getElementById(section)
+        if (element) {
+          const { offsetTop, offsetHeight } = element
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section)
+            break
+          }
+        }
+      }
     }
     
     window.addEventListener('scroll', handleScroll)
@@ -40,7 +57,7 @@ const Header = () => {
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg'
+          ? 'bg-white/70 dark:bg-[#0a0a0a]/80 backdrop-blur-lg border-b border-slate-200/60 dark:border-white/5 shadow-sm'
           : 'bg-transparent'
           
       }`}
@@ -49,7 +66,7 @@ const Header = () => {
       transition={{ duration: 0.5 }}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <motion.div
             className="flex-shrink-0"
@@ -66,18 +83,26 @@ const Header = () => {
           {/* Desktop Navigation */}
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 px-3 py-2 rounded-md text-sm font-medium transition-colors"
-                >
-                  {item.name}
-                </button>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activeSection === item.href.substring(1)
+                return (
+                  <button
+                    key={item.name}
+                    onClick={() => scrollToSection(item.href)}
+                    className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
+                      isActive 
+                        ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/10' 
+                        : 'text-slate-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-white/5'
+                    }`}
+                  >
+                    {item.name}
+                  </button>
+                )
+              })}
               <button
                 onClick={toggleTheme}
-                className="ml-4 p-2 rounded-md text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                aria-label="Toggle Dark Mode"
+                className="ml-4 p-2 rounded-full text-slate-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-white/5 transition-all"
               >
                 {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
               </button>
@@ -108,16 +133,23 @@ const Header = () => {
           animate={{ opacity: isOpen ? 1 : 0, height: isOpen ? 'auto' : 0 }}
           transition={{ duration: 0.3 }}
         >
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-white dark:bg-gray-900 rounded-lg mt-2 shadow-lg">
-            {navItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.href)}
-                className="block w-full text-left text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 px-3 py-2 rounded-md text-base font-medium transition-colors"
-              >
-                {item.name}
-              </button>
-            ))}
+          <div className="px-4 pt-2 pb-4 space-y-1 bg-white/90 dark:bg-[#111]/90 backdrop-blur-xl border border-slate-200/50 dark:border-gray-800 rounded-2xl mt-2 shadow-premium dark:shadow-2xl">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.substring(1)
+              return (
+                <button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.href)}
+                  className={`block w-full text-left px-4 py-3 rounded-xl text-base font-medium transition-colors ${
+                    isActive 
+                      ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/10' 
+                      : 'text-slate-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-slate-50 dark:hover:bg-white/5'
+                  }`}
+                >
+                  {item.name}
+                </button>
+              )
+            })}
           </div>
         </motion.div>
       </nav>

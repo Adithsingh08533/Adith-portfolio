@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Github, Linkedin, Twitter, ArrowUp } from 'lucide-react'
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -9,7 +9,7 @@ const Footer = () => {
   }
 
   return (
-    <footer className="bg-white dark:bg-black border-t border-gray-200 dark:border-gray-900 py-12 relative">
+    <footer className="bg-white dark:bg-[#0a0a0a] border-t border-slate-200 dark:border-gray-900 py-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
 
@@ -23,22 +23,26 @@ const Footer = () => {
           </div>
 
           <div className="flex gap-4">
-            <a href="https://github.com/Adithsingh08533" target="_blank" rel="noreferrer" className="p-2 text-gray-500 hover:text-primary-500 transition-colors">
+            <a href="https://github.com/Adithsingh08533" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2 text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
               <Github size={20} />
             </a>
-            <a href="https://www.linkedin.com/in/adithsingh08533" target="_blank" rel="noreferrer" className="p-2 text-gray-500 hover:text-primary-500 transition-colors">
+            <a href="https://www.linkedin.com/in/adithsingh08533" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
               <Linkedin size={20} />
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="p-2 text-gray-500 hover:text-primary-500 transition-colors">
-              <Twitter size={20} />
+            <a href="mailto:adithsingh08533@gmail.com" aria-label="Email" className="p-2 text-slate-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+              <Mail size={20} />
             </a>
           </div>
 
         </div>
 
-        <div className="mt-8 pt-8 border-t border-gray-100 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-gray-500 dark:text-gray-500">
+        <div className="mt-8 pt-8 border-t border-slate-200 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-gray-500">
+          <p>
             &copy; {currentYear} Adith Singh. All rights reserved.
+          </p>
+          
+          <p className="font-medium">
+            Designed & Developed by Adith Singh
           </p>
 
           <button

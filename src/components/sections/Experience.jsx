@@ -6,9 +6,9 @@ import { Briefcase, Calendar } from 'lucide-react'
 const experiences = [
   {
     id: 1,
-    role: "Software Engineering Intern",
-    company: "Tech Solutions Inc.",
-    duration: "May 2024 - Present",
+    role: "Software Developer Intern",
+    company: "Sparks To Ideas",
+    duration: "May 2025 - June 2025",
     description: "Developed scalable backend services using Node.js and PostgreSQL. Improved API response time by 30% through query optimization and caching.",
     skills: ["Node.js", "Express", "PostgreSQL", "Redis"]
   },
@@ -16,7 +16,7 @@ const experiences = [
     id: 2,
     role: "AI/ML Developer Intern",
     company: "Innovate AI",
-    duration: "Jan 2024 - Apr 2024",
+    duration: "Jan 2026 - March 2026",
     description: "Built and deployed computer vision models using YOLOv8 for real-time object detection. Integrated models into a React frontend.",
     skills: ["Python", "PyTorch", "YOLOv8", "React"]
   }
@@ -54,7 +54,7 @@ const Experience = () => {
                 <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white dark:border-background-dark bg-primary-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                   <Briefcase size={16} />
                 </div>
-                
+
                 {/* Content */}
                 <Card className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 glass-card hover:-translate-y-1 transition-transform duration-300">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
@@ -66,7 +66,7 @@ const Experience = () => {
                   </div>
                   <h4 className="text-lg font-medium text-gray-700 dark:text-gray-300 mb-4">{exp.company}</h4>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">{exp.description}</p>
-                  
+
                   <div className="flex flex-wrap gap-2 mt-4">
                     {exp.skills.map(skill => (
                       <span key={skill} className="px-3 py-1 bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 rounded-full text-xs font-semibold">

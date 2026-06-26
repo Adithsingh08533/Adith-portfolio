@@ -13,7 +13,6 @@ export const ThemeProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    console.log('Theme set to:', theme);
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
@@ -23,7 +22,6 @@ export const ThemeProvider = ({ children }) => {
   const toggleTheme = () => {
     setTheme((prevTheme) => {
       const newTheme = prevTheme === 'light' ? 'dark' : 'light';
-      console.log('Toggling theme to:', newTheme);
       return newTheme;
     });
   };

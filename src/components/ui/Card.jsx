@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { motion } from 'framer-motion'
 
 const Card = ({ 
@@ -8,7 +9,7 @@ const Card = ({
 }) => {
   return (
     <motion.div
-      className={`bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 ${className}`}
+      className={`bg-white dark:bg-[#111] rounded-2xl shadow-premium dark:shadow-none border border-slate-200/80 dark:border-gray-800 transition-all duration-300 ${className}`}
       whileHover={hover ? { 
         y: -4, 
         shadow: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)' 
@@ -21,4 +22,4 @@ const Card = ({
   )
 }
 
-export default Card
+export default memo(Card)

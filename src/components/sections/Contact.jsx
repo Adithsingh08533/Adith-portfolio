@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Mail, MapPin, Phone, Send, Loader2 } from 'lucide-react'
+import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, XCircle } from 'lucide-react'
 import emailjs from 'emailjs-com'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
@@ -62,7 +62,7 @@ const Contact = () => {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Card className="p-8 bg-primary-500 text-white border-none relative overflow-hidden">
+              <Card className="p-8 bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-500 text-white border-none relative overflow-hidden shadow-premium">
                 <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
                 <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-48 h-48 bg-black/10 rounded-full blur-2xl"></div>
 
@@ -114,7 +114,7 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className="peer w-full bg-gray-50 dark:bg-[#111] text-gray-900 dark:text-white border-2 border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 placeholder-transparent focus:border-primary-500 focus:ring-0 transition-colors"
+                        className="peer w-full bg-white dark:bg-[#111] text-gray-900 dark:text-white border-2 border-slate-200 dark:border-gray-800 rounded-xl px-4 py-3 placeholder-transparent focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 dark:focus:ring-0 transition-all"
                         placeholder="Name"
                       />
                       <label
@@ -132,7 +132,7 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="peer w-full bg-gray-50 dark:bg-[#111] text-gray-900 dark:text-white border-2 border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 placeholder-transparent focus:border-primary-500 focus:ring-0 transition-colors"
+                        className="peer w-full bg-white dark:bg-[#111] text-gray-900 dark:text-white border-2 border-slate-200 dark:border-gray-800 rounded-xl px-4 py-3 placeholder-transparent focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 dark:focus:ring-0 transition-all"
                         placeholder="Email"
                       />
                       <label
@@ -152,7 +152,7 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      className="peer w-full bg-gray-50 dark:bg-[#111] text-gray-900 dark:text-white border-2 border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 placeholder-transparent focus:border-primary-500 focus:ring-0 transition-colors resize-none"
+                      className="peer w-full bg-white dark:bg-[#111] text-gray-900 dark:text-white border-2 border-slate-200 dark:border-gray-800 rounded-xl px-4 py-3 placeholder-transparent focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 dark:focus:ring-0 transition-all resize-none"
                       placeholder="Message"
                     ></textarea>
                     <label
@@ -169,16 +169,25 @@ const Contact = () => {
                     className="w-full flex justify-center items-center gap-2 py-4 text-lg shadow-xl shadow-primary-500/20 hover:shadow-primary-500/40"
                   >
                     {status === 'loading' ? (
-                      <Loader2 className="animate-spin" size={20} />
+                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2">
+                        <Loader2 className="animate-spin" size={20} />
+                        Sending...
+                      </motion.div>
                     ) : status === 'success' ? (
-                      'Message Sent!'
+                      <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-2 text-green-300">
+                        <CheckCircle2 size={20} />
+                        Message Sent!
+                      </motion.div>
                     ) : status === 'error' ? (
-                      'Error Sending'
+                      <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-2 text-red-300">
+                        <XCircle size={20} />
+                        Error Sending
+                      </motion.div>
                     ) : (
-                      <>
+                      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-2">
                         Send Message
                         <Send size={20} />
-                      </>
+                      </motion.div>
                     )}
                   </Button>
                 </form>
