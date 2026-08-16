@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import { Mail, MapPin, Phone, Send, Loader2, CheckCircle2, XCircle } from 'lucide-react'
-import emailjs from 'emailjs-com'
+import emailjs from '@emailjs/browser'
 import Button from '@/components/ui/Button'
 import Card from '@/components/ui/Card'
 
@@ -12,24 +12,35 @@ const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setStatus('loading')
+  e.preventDefault()
+  setStatus('loading')
 
-    try {
-      // Configure with your actual EmailJS credentials
-      // await emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', e.target, 'YOUR_USER_ID')
+  try {
+    await emailjs.sendForm(
+      'service_ldgk18t',
+      'template_mxveffc',
+      e.target,
+      {
+        publicKey: '0OWlq4wgyVI1jTLeO'
+      }
+    )
 
-      // Simulate API call for now
-      await new Promise(resolve => setTimeout(resolve, 1500))
+    setStatus('success')
+    setFormData({ name: '', email: '', message: '' })
 
-      setStatus('success')
-      setFormData({ name: '', email: '', message: '' })
-      setTimeout(() => setStatus('idle'), 3000)
-    } catch (error) {
-      setStatus('error')
-      setTimeout(() => setStatus('idle'), 3000)
-    }
+    setTimeout(() => {
+      setStatus('idle')
+    }, 3000)
+
+  } catch (error) {
+    console.error('EmailJS Error:', error)
+    setStatus('error')
+
+    setTimeout(() => {
+      setStatus('idle')
+    }, 3000)
   }
+}
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value })
