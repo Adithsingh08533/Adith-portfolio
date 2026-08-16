@@ -80,7 +80,7 @@ const Skills = () => {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={inView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"
+            className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"
           ></motion.div>
           <motion.p
             initial={{ opacity: 0 }}

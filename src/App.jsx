@@ -16,7 +16,7 @@ const Contact = lazy(() => import('@/components/sections/Contact'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
 const PageLoader = () => (
-  <div className="flex items-center justify-center min-h-[400px] w-full">
+  <div className="flex items-center justify-center min-h-100 w-full">
     <Loader2 className="animate-spin text-primary-500" size={40} />
   </div>
 )

@@ -19,7 +19,7 @@ const Certifications = () => {
             <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight font-display">
               Licenses & <span className="text-gradient">Certifications</span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Continuous learning is core to my development philosophy. Here are my professional certifications and training accomplishments.
             </p>

@@ -21,11 +21,11 @@ const Hero = () => {
       <div className="absolute inset-0 z-0">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary-500/20 dark:bg-primary-600/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-pulse-glow"></div>
         <div 
-          className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-secondary-500/20 dark:bg-secondary-600/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-pulse-glow"
+          className="absolute bottom-1/4 right-1/4 w-120 h-120 bg-secondary-500/20 dark:bg-secondary-600/10 rounded-full mix-blend-multiply dark:mix-blend-lighten filter blur-3xl animate-pulse-glow"
           style={{ animationDelay: '1s' }}
         ></div>
         {/* Subtle grid pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTI4LCAxMjgsIDEyOCwgMC4xKSIvPjwvc3ZnPg==')] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMTI4LCAxMjgsIDEyOCwgMC4xKSIvPjwvc3ZnPg==')] mask-[linear-gradient(to_bottom,white,transparent)]"></div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center justify-center text-center mt-16">
@@ -36,7 +36,7 @@ const Hero = () => {
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="absolute inset-0 bg-gradient-to-tr from-primary-500/20 to-transparent mix-blend-overlay z-10"></div>
+          <div className="absolute inset-0 bg-linear-to-tr from-primary-500/20 to-transparent mix-blend-overlay z-10"></div>
           <img
             src={munnar}
             alt="Adith Singh"

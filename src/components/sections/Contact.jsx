@@ -59,7 +59,7 @@ const Contact = () => {
             <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight font-display">
               Get In <span className="text-gradient">Touch</span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Whether you have a question, a project proposal, or just want to say hi, my inbox is always open.
             </p>
@@ -73,7 +73,7 @@ const Contact = () => {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Card className="p-8 bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-500 text-white border-none relative overflow-hidden shadow-premium">
+              <Card className="p-8 bg-linear-to-br from-primary-600 via-primary-500 to-secondary-500 text-white border-none relative overflow-hidden shadow-premium">
                 <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 bg-white/10 rounded-full blur-2xl"></div>
                 <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-48 h-48 bg-black/10 rounded-full blur-2xl"></div>
 

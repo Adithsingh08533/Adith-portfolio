@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Github, ExternalLink, ArrowRight } from 'lucide-react'
+import { Github, ExternalLink, /*ArrowRight*/ } from 'lucide-react'
 import Button from '@/components/ui/Button'
-import Card from '@/components/ui/Card'
+//import Card from '@/components/ui/Card'
 
 import visionpathThumb from '@/assets/visionpath_thumb.png'
 import bridgeguardThumb from '@/assets/bridgeguard_thumb.png'
@@ -107,7 +107,7 @@ const Projects = () => {
   const [ref, inView] = useInView({ threshold: 0.05, triggerOnce: true })
 
   return (
-    <section id="projects" className="py-24 bg-gray-50 dark:bg-[#0a0a0a] relative">
+    <section id="projects" className="py-24 bg-gray-50 dark:bg-background-dark relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -119,7 +119,7 @@ const Projects = () => {
             <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight font-display">
               Featured <span className="text-gradient">Projects</span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               A selection of my best work across full-stack development and artificial intelligence, showcasing my problem-solving approach.
             </p>
@@ -156,7 +156,7 @@ const Projects = () => {
                       <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">
                         {project.title}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed bg-white dark:bg-[#111] p-6 rounded-xl border border-slate-200/80 dark:border-gray-800 shadow-premium dark:shadow-sm relative z-20 -ml-0 lg:-ml-12 lg:mr-0 xl:w-[110%]">
+                      <p className="text-gray-600 dark:text-gray-300 text-lg leading-relaxed bg-white dark:bg-[#111] p-6 rounded-xl border border-slate-200/80 dark:border-gray-800 shadow-premium dark:shadow-sm relative z-20 ml-0 lg:-ml-12 lg:mr-0 xl:w-[110%]">
                         {project.description}
                       </p>
                     </div>

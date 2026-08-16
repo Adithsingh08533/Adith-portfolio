@@ -29,7 +29,7 @@ const About = () => {
   const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: true })
 
   return (
-    <section id="about" className="py-24 bg-gray-50 dark:bg-[#0a0a0a] relative">
+    <section id="about" className="py-24 bg-gray-50 dark:bg-background-dark relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
@@ -41,7 +41,7 @@ const About = () => {
             <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight font-display">
               About <span className="text-gradient">Me</span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto rounded-full mb-6"></div>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -52,36 +52,67 @@ const About = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="space-y-6 text-lg text-gray-600 dark:text-gray-300 leading-relaxed"
             >
-              <p>
-                I am a Software Engineer and AI/ML Developer dedicated to architecting highly scalable applications 
-                and intelligent systems. With a strong foundation in both traditional software engineering 
-                and modern artificial intelligence, I bridge the gap between complex algorithms and seamless user experiences.
+              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                I’m a Software Engineer and AI/ML Developer who enjoys building
+                practical software and exploring how technology can solve
+                real-world problems. My main interests are full-stack
+                development, artificial intelligence, and computer vision, with
+                a focus on creating applications that are useful, reliable, and
+                easy to use.
               </p>
-              <p>
-                My expertise lies in full-stack development using <strong className="text-gray-900 dark:text-white font-semibold">React, Node.js, and Python</strong>, 
-                combined with advanced capabilities in <strong className="text-gray-900 dark:text-white font-semibold">Computer Vision and Deep Learning</strong>. 
-                Whether it is designing a high-throughput backend service, optimizing a neural network for real-time 
-                object detection, or crafting a responsive UI, I focus on delivering robust, production-ready solutions.
+
+              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                I’ve worked with{' '}
+                <strong className="text-gray-900 dark:text-white">
+                  React, Node.js, Express, Python, and SQL
+                </strong>{' '}
+                to build full-stack applications, REST APIs, and database-driven
+                systems. Alongside web development, I’ve worked on{' '}
+                <strong className="text-gray-900 dark:text-white">
+                  Computer Vision and Deep Learning
+                </strong>{' '}
+                projects using technologies such as YOLO, PyTorch, and OpenCV.
+                These projects have given me experience in both developing
+                software and working with machine learning models.
               </p>
-              <p>
-                I approach every technical challenge with a product-first mindset, ensuring that architectural decisions 
-                align with business objectives and user needs. I thrive in dynamic environments where rapid problem-solving 
-                and continuous learning are paramount.
+
+              <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                I learn best by building and solving problems hands-on. I enjoy
+                taking an idea from the initial concept to a working
+                application, whether that means designing the frontend,
+                developing the backend, working with databases, training an ML
+                model, or deploying the final product. I’m always looking to
+                improve my technical skills, write better code, and take on
+                problems that challenge me to learn something new.
               </p>
-              
+
               {/* Quick stats or signature */}
               <div className="pt-6 mt-6 border-t border-gray-200 dark:border-gray-800 grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white font-display">15+</div>
-                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">Projects Delivered</div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white font-display">
+                    5+
+                  </div>
+                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">
+                    Projects Built
+                  </div>
                 </div>
                 <div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white">
+                    2026
+                  </div>
+                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">
+                    B.Tech Graduate
+                  </div>
                   {/*<div className="text-3xl font-bold text-gray-900 dark:text-white font-display">Fresher</div>
                   <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">Years Exp.</div>*/}
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white font-display">3</div>
-                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">Hackathon Wins</div>
+                  <div className="text-3xl font-bold text-gray-900 dark:text-white font-display">
+                    3
+                  </div>
+                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">
+                    Hackathon Wins
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -96,14 +127,16 @@ const About = () => {
               {highlights.map((item, index) => {
                 const Icon = item.icon
                 return (
-                  <div 
-                    key={index} 
+                  <div
+                    key={index}
                     className="p-6 bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-gray-800 shadow-xl shadow-gray-200/20 dark:shadow-none hover:-translate-y-1 hover:border-primary-500/30 transition-all duration-300 group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-primary-50 dark:bg-primary-900/20 flex items-center justify-center mb-4 text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform">
                       <Icon size={24} />
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{item.title}</h3>
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                      {item.title}
+                    </h3>
                     <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
                       {item.description}
                     </p>

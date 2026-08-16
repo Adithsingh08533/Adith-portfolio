@@ -33,7 +33,7 @@ const Resume = () => {
             <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
               Resume
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto mb-6"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto mb-6"></div>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
               Download my resume or view it online to learn more about my experience, 
               education, and professional journey.
@@ -50,7 +50,7 @@ const Resume = () => {
             >
               <Card className="p-6">
                 <div className="text-center mb-6">
-                  <div className="w-16 h-16 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <div className="w-16 h-16 bg-linear-to-r from-primary-500 to-secondary-500 rounded-full flex items-center justify-center mx-auto mb-4">
                     <FileText className="text-white" size={24} />
                   </div>
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
@@ -114,7 +114,7 @@ const Resume = () => {
               animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <Card className="p-0 overflow-hidden h-96 lg:h-[600px]">
+              <Card className="p-0 overflow-hidden h-96 lg:h-150">
                 <div className="h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
                   <iframe
                     src={`${resumeUrl}#toolbar=0`}

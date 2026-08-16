@@ -15,7 +15,7 @@ const CertificateCard = ({ certificate, index }) => {
     >
       <Card className="h-full flex flex-col p-6 glass-card hover:-translate-y-2 hover:shadow-premium-hover transition-all duration-300 group overflow-hidden relative">
         {/* Animated Gradient Accent */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 via-secondary-500 to-primary-500 bg-[length:200%_100%] animate-[gradient_3s_linear_infinite] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-primary-500 via-secondary-500 to-primary-500 bg-size-[200%_100%] animate-[gradient_3s_linear_infinite] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         
         {/* Category Badge */}
         <div className="flex justify-between items-start mb-6">
@@ -28,7 +28,7 @@ const CertificateCard = ({ certificate, index }) => {
         </div>
 
         {/* Content */}
-        <div className="flex-grow">
+        <div className="grow">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary-500 transition-colors">
             {certificate.title}
           </h3>
@@ -55,7 +55,7 @@ const CertificateCard = ({ certificate, index }) => {
             aria-label={`View ${certificate.title} certificate PDF`}
             variant="outline" 
             size="sm"
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-white dark:bg-[#0a0a0a] group-hover:bg-primary-50 dark:group-hover:bg-primary-900/20 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-white dark:bg-background-dark group-hover:bg-primary-50 dark:group-hover:bg-primary-900/20 transition-colors"
           >
             <ExternalLink size={14} />
             View Certificate

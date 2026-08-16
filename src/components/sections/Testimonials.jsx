@@ -65,7 +65,7 @@ const Testimonials = () => {
             <h2 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
               What People Say
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-primary-500 to-secondary-500 mx-auto mb-6"></div>
+            <div className="w-24 h-1 bg-linear-to-r from-primary-500 to-secondary-500 mx-auto mb-6"></div>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
               Here is what colleagues and collaborators have to say about working with me.
             </p>
@@ -93,7 +93,7 @@ const Testimonials = () => {
                   </p>
                   
                   <div className="flex items-center">
-                    <div className="w-12 h-12 bg-gradient-to-r from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-semibold mr-4">
+                    <div className="w-12 h-12 bg-linear-to-r from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-semibold mr-4">
                       {testimonial.avatar}
                     </div>
                     <div>

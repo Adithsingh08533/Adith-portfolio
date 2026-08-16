@@ -57,7 +57,7 @@ const Header = () => {
     <motion.header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/70 dark:bg-[#0a0a0a]/80 backdrop-blur-lg border-b border-slate-200/60 dark:border-white/5 shadow-sm'
+          ? 'bg-white/70 dark:bg-background-dark/80 backdrop-blur-lg border-b border-slate-200/60 dark:border-white/5 shadow-sm'
           : 'bg-transparent'
           
       }`}
@@ -69,12 +69,12 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <motion.div
-            className="flex-shrink-0"
+            className="shrink-0"
             whileHover={{ scale: 1.05 }}
           >
             <button 
               onClick={() => scrollToSection('#hero')}
-              className="text-xl font-bold bg-gradient-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent"
+              className="text-xl font-bold bg-linear-to-r from-primary-600 to-secondary-600 bg-clip-text text-transparent"
             >
               Adith Singh
             </button>
