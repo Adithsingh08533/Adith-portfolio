@@ -60,7 +60,7 @@ const About = () => {
               <p>
                 My expertise lies in full-stack development using <strong className="text-gray-900 dark:text-white font-semibold">React, Node.js, and Python</strong>, 
                 combined with advanced capabilities in <strong className="text-gray-900 dark:text-white font-semibold">Computer Vision and Deep Learning</strong>. 
-                Whether it's designing a high-throughput backend service, optimizing a neural network for real-time 
+                Whether it is designing a high-throughput backend service, optimizing a neural network for real-time 
                 object detection, or crafting a responsive UI, I focus on delivering robust, production-ready solutions.
               </p>
               <p>
@@ -76,8 +76,8 @@ const About = () => {
                   <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">Projects Delivered</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-gray-900 dark:text-white font-display">2+</div>
-                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">Years Exp.</div>
+                  {/*<div className="text-3xl font-bold text-gray-900 dark:text-white font-display">Fresher</div>
+                  <div className="text-sm text-gray-500 mt-1 uppercase tracking-wide">Years Exp.</div>*/}
                 </div>
                 <div>
                   <div className="text-3xl font-bold text-gray-900 dark:text-white font-display">3</div>

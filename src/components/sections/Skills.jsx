@@ -8,7 +8,7 @@ const skillCategories = [
   {
     title: 'Languages',
     icon: Code,
-    skills: ['Python', 'JavaScript', 'TypeScript', 'Java', 'C++']
+    skills: ['Python', 'Java', 'C++', 'JavaScript', 'TypeScript']
   },
   {
     title: 'Frontend',
@@ -28,12 +28,12 @@ const skillCategories = [
   {
     title: 'Databases',
     icon: Database,
-    skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Firebase']
+    skills: ['PostgreSQL', 'MongoDB', 'MySQL']
   },
   {
     title: 'Cloud & Deployment',
     icon: Cloud,
-    skills: ['AWS', 'Docker', 'Vercel']
+    skills: ['AWS', 'Docker', 'Vercel', 'Render']
   },
   {
     title: 'Developer Tools',
